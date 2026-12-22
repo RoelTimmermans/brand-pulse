@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --canvas: #f7f6f3;
+  --surface: #ffffff;
+  --surface-subtle: #fbfbfa;
+  --border: #eaeaea;
+  --ink: #111111;
+  --ink-body: #2f3437;
+  --ink-muted: #787774;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink-body);
+  background-color: var(--canvas);
+  line-height: 1.6;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.card-flat {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.card-flat-hover {
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.card-flat-hover:hover {
+  border-color: #d8d8d6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.btn-primary {
+  background-color: #111111;
+  color: #ffffff;
+  border-radius: 6px;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #333333;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #111111;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #f7f6f3;
+  border-color: #d4d4d2;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .card-flat {
+    break-inside: avoid;
+    border-color: #e5e5e5 !important;
+  }
+}
